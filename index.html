@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#7438bd">
+<title>Petualangan Kuis PAI — Kelas 1 SD</title>
+<style>
+:root{--purple:#7438bd;--deep:#51249a;--pink:#ed5aa5;--ink:#292536;--muted:#777386;--paper:#fff;--bg:#fff8f1;--line:#ece8f2;--green:#1a9b78}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(150deg,#fff8f1,#f4f0ff 55%,#eefaff);font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:var(--ink);min-height:100vh}
+.wrap{max-width:820px;margin:0 auto;padding:20px 16px 48px}.hero{border-radius:28px;padding:30px 24px 28px;color:#fff;background:linear-gradient(120deg,#6425b2,#9349cf 58%,#f05ba8);box-shadow:0 14px 35px #6937a52b;position:relative;overflow:hidden}.hero:after{content:"";position:absolute;width:220px;height:220px;border-radius:50%;background:#ffffff13;right:-55px;top:-70px}.emoji{font-size:34px;letter-spacing:8px}.hero h1{font-size:clamp(27px,5vw,40px);margin:14px 0 5px;line-height:1.12}.hero p{margin:0;color:#f8eaff;font-size:15px}.meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}.pill{font-size:12px;background:#ffffff24;border:1px solid #ffffff36;padding:7px 11px;border-radius:30px}
+.panel{background:#fff;border-radius:24px;margin-top:22px;padding:22px;box-shadow:0 10px 30px #32234a0d;border:1px solid #ffffff}.topline{display:flex;justify-content:space-between;gap:10px;color:var(--muted);font-size:13px;font-weight:650}.progress{height:12px;background:#eeeaf5;border-radius:20px;margin:17px 0 20px;overflow:hidden}.bar{height:100%;width:0;background:linear-gradient(90deg,#25a6dc,#35c5a2,#f3bb45,#ee5b9c);transition:width .25s}
+.tag{display:inline-block;background:#f1eaff;color:#6031a2;border-radius:30px;padding:7px 12px;font-size:12px;font-weight:750;margin-bottom:13px}.qtitle{font-size:clamp(20px,4vw,25px);line-height:1.35;margin:0 0 18px}.options{display:grid;gap:10px}.opt{display:flex;align-items:center;gap:12px;text-align:left;width:100%;border:1.5px solid var(--line);background:#fff;border-radius:15px;padding:13px 14px;font-size:16px;color:var(--ink);cursor:pointer;transition:.15s}.opt:hover{border-color:#b99be1;background:#fcfaff}.opt.selected{border-color:var(--purple);background:#f5efff;box-shadow:0 0 0 2px #7438bd12}.letter{width:30px;height:30px;flex:0 0 30px;display:grid;place-items:center;border-radius:10px;background:#f1edf7;color:#68439c;font-weight:800}.opt.selected .letter{background:var(--purple);color:#fff}
+textarea{width:100%;min-height:150px;border:1.5px solid #e4dfeb;border-radius:16px;padding:15px;font:inherit;font-size:16px;resize:vertical;outline:none}textarea:focus{border-color:var(--purple);box-shadow:0 0 0 3px #7438bd18}.hint{color:var(--muted);font-size:13px;margin:10px 0 0}.nav{display:flex;gap:12px;margin-top:22px}.btn{border:0;border-radius:15px;padding:15px 18px;font:inherit;font-weight:750;font-size:15px;cursor:pointer}.btn:disabled{opacity:.42;cursor:not-allowed}.secondary{background:#f1ebff;color:#5d3299;flex:1}.primary{background:linear-gradient(120deg,#6325b0,#9a48cf);color:#fff;flex:1;box-shadow:0 7px 15px #7537b52b}.finish{background:linear-gradient(120deg,#6325b0,#9a48cf);color:#fff;width:100%;margin-top:18px}
+.dots{display:flex;gap:6px;flex-wrap:wrap;margin-top:18px}.dot{width:27px;height:27px;border:0;border-radius:9px;background:#f0edf5;color:#777;font-size:11px;font-weight:700;cursor:pointer}.dot.done{background:#dff5ed;color:#08785b}.dot.current{background:#7438bd;color:#fff}
+.hidden{display:none!important}.result{text-align:center}.result .big{font-size:56px}.score{font-size:46px;font-weight:850;color:var(--purple);margin:8px}.result h2{margin:4px 0}.result p{color:var(--muted)}.review{margin-top:18px;text-align:left}.review-item{border:1px solid var(--line);border-radius:14px;padding:13px;margin:10px 0}.correct{color:#078363;font-weight:750}.wrong{color:#c14d5c;font-weight:750}.essay-mark{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:10px}.essay-mark input{width:75px;padding:8px;border:1px solid #ddd;border-radius:9px;font:inherit}.small{font-size:12px;color:var(--muted)}.foot{text-align:center;color:#8a8495;font-size:12px;margin:22px 0}
+@media(max-width:520px){.wrap{padding:12px 11px 30px}.hero{padding:24px 19px;border-radius:22px}.panel{padding:17px;border-radius:20px}.nav{gap:8px}.btn{padding:14px 11px;font-size:14px}.topline{font-size:12px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+ <div class="emoji">📚 🌈 ⭐</div>
+ <h1>Petualangan Kuis PAI</h1>
+ <p>Kelas 1 SD · Latihan Ujian Semester 1 · Bab 1–5</p>
+ <div class="meta"><span class="pill">40 Soal</span><span class="pill">30 Pilihan Ganda</span><span class="pill">10 Esai</span><span class="pill">Tanpa Login</span></div>
+</header>
+
+<section class="panel" id="quizPanel">
+ <div class="topline"><span>PAKET 1 · UJIAN SEMESTER I</span><strong id="counter">Soal 1/40</strong></div>
+ <div class="progress"><div class="bar" id="bar"></div></div>
+ <div class="tag" id="tag">⭐ MUDAH · PILIHAN GANDA · 2 POIN</div>
+ <h2 class="qtitle" id="question"></h2>
+ <div id="answerArea"></div>
+ <p class="hint" id="hint">Pilih satu jawaban yang paling tepat.</p>
+ <div class="nav">
+  <button class="btn secondary" id="prev">← Kembali</button>
+  <button class="btn primary" id="next">Selanjutnya →</button>
+ </div>
+ <div class="dots" id="dots" aria-label="Navigasi soal"></div>
+ <button class="btn finish hidden" id="finish">Selesai & lihat nilai ✓</button>
+</section>
+
+<section class="panel hidden result" id="resultPanel">
+ <div class="big">🏆</div><h2>Petualangan selesai!</h2>
+ <div class="score" id="score">0/100</div>
+ <p id="summary"></p>
+ <div class="small">Nilai pilihan ganda dihitung otomatis. Nilai esai perlu diperiksa guru/orang tua.</div>
+ <div class="review" id="review"></div>
+ <button class="btn primary" id="restart">↻ Ulangi kuis</button>
+</section>
+<div class="foot">Petualangan Pintar · Belajar sedikit demi sedikit, jadi hebat setiap hari! 💜</div>
+</div>
+<script>
+const questions = [
+{type:"mc",level:"MUDAH",chapter:"Bab 1 · Huruf Hijaiyah",q:"Manakah huruf hijaiyah yang dibaca alif?",o:["ا","ب","ت","ث"],a:0,why:"ا adalah huruf alif."},
+{type:"mc",level:"MUDAH",chapter:"Bab 1 · Huruf Hijaiyah",q:"Huruf hijaiyah ب dibaca ...",o:["ta","ba","tsa","jim"],a:1,why:"ب dibaca ba."},
+{type:"mc",level:"MUDAH",chapter:"Bab 1 · Huruf Hijaiyah",q:"Huruf ت dibaca ...",o:["ta","ba","tsa","ha"],a:0,why:"ت dibaca ta."},
+{type:"mc",level:"MUDAH",chapter:"Bab 1 · Huruf Hijaiyah",q:"Tanda fathah terletak di ... huruf.",o:["bawah","atas","samping kiri","samping kanan"],a:1,why:"Fathah berupa garis kecil di atas huruf."},
+{type:"mc",level:"MUDAH",chapter:"Bab 1 · Huruf Hijaiyah",q:"Bunyi بَ adalah ...",o:["bi","bu","ba","ban"],a:2,why:"Fathah pada ب menghasilkan bunyi ba."},
+{type:"mc",level:"MUDAH",chapter:"Bab 1 · Huruf Hijaiyah",q:"Tanda kasrah menghasilkan bunyi ...",o:["a","i","u","an"],a:1,why:"Kasrah menghasilkan bunyi i."},
+{type:"mc",level:"MUDAH",chapter:"Bab 1 · Huruf Hijaiyah",q:"Bunyi بُ adalah ...",o:["ba","bi","bu","bun"],a:2,why:"Dammah pada ب menghasilkan bunyi bu."},
+{type:"mc",level:"SEDANG",chapter:"Bab 1 · Huruf Hijaiyah",q:"Tanda sukun menunjukkan bahwa huruf dibaca ...",o:["berbunyi a","mati/tanpa vokal","berbunyi i","berbunyi u"],a:1,why:"Sukun menandai huruf mati atau tidak memiliki bunyi vokal sendiri."},
+{type:"mc",level:"SEDANG",chapter:"Bab 1 · Huruf Hijaiyah",q:"Tanda tasydid menunjukkan huruf dibaca ...",o:["lebih pendek","rangkap atau ditekan","selalu panjang","tidak dibaca"],a:1,why:"Tasydid menandakan huruf dibaca rangkap/bertasydid."},
+{type:"mc",level:"SEDANG",chapter:"Bab 1 · Huruf Hijaiyah",q:"Tanda baca ٌ disebut ...",o:["fathatain","kasratain","dammatain","sukun"],a:2,why:"ٌ adalah dammatain."},
+{type:"mc",level:"MUDAH",chapter:"Bab 2 · Rukun Iman",q:"Jumlah rukun iman ada ...",o:["empat","lima","enam","tujuh"],a:2,why:"Rukun iman berjumlah enam."},
+{type:"mc",level:"MUDAH",chapter:"Bab 2 · Rukun Iman",q:"Rukun iman yang pertama adalah iman kepada ...",o:["malaikat","Allah","kitab","rasul"],a:1,why:"Rukun iman pertama adalah iman kepada Allah."},
+{type:"mc",level:"SEDANG",chapter:"Bab 2 · Rukun Iman",q:"Malaikat adalah makhluk ciptaan ...",o:["manusia","Allah","hewan","nabi"],a:1,why:"Malaikat adalah makhluk ciptaan Allah."},
+{type:"mc",level:"SEDANG",chapter:"Bab 2 · Rukun Iman",q:"Kitab suci umat Islam adalah ...",o:["Taurat","Zabur","Injil","Al-Qur'an"],a:3,why:"Al-Qur'an adalah kitab suci umat Islam."},
+{type:"mc",level:"SULIT",chapter:"Bab 2 · Rukun Iman",q:"Percaya kepada hari akhir termasuk rukun iman ke ...",o:["dua","tiga","lima","enam"],a:2,why:"Iman kepada hari akhir adalah rukun iman kelima."},
+{type:"mc",level:"MUDAH",chapter:"Bab 3 · Kalimat Thayyibah",q:"Sebelum memulai kegiatan baik, kita membaca ...",o:["basmalah","hamdalah","istigfar","takbir"],a:0,why:"Basmalah adalah Bismillahirrahmanirrahim."},
+{type:"mc",level:"MUDAH",chapter:"Bab 3 · Kalimat Thayyibah",q:"Bacaan hamdalah adalah ...",o:["Allahu Akbar","Alhamdulillah","Subhanallah","Astaghfirullah"],a:1,why:"Hamdalah berbunyi Alhamdulillah."},
+{type:"mc",level:"SEDANG",chapter:"Bab 3 · Kalimat Thayyibah",q:"Setelah mendapat nikmat, kita mengucapkan ...",o:["Alhamdulillah","selamat tinggal","permisi","maaf"],a:0,why:"Alhamdulillah adalah ungkapan pujian dan syukur kepada Allah."},
+{type:"mc",level:"SEDANG",chapter:"Bab 3 · Kalimat Thayyibah",q:"Arti sederhana dari basmalah adalah ...",o:["segala puji bagi Allah","dengan nama Allah Yang Maha Pengasih lagi Maha Penyayang","Allah Maha Besar","aku memohon ampun"],a:1,why:"Basmalah berarti Dengan nama Allah Yang Maha Pengasih lagi Maha Penyayang."},
+{type:"mc",level:"MUDAH",chapter:"Bab 4 · Syahadat dan Rukun Islam",q:"Dua kalimat syahadat disebut juga ...",o:["syahadatain","hamdalah","basmalah","takbir"],a:0,why:"Syahadatain berarti dua kalimat syahadat."},
+{type:"mc",level:"SEDANG",chapter:"Bab 4 · Syahadat dan Rukun Islam",q:"Syahadat yang pertama adalah kesaksian bahwa ...",o:["Nabi Muhammad rasul Allah","tiada Tuhan selain Allah","kita wajib berpuasa","kita harus berhaji"],a:1,why:"Syahadat pertama menyatakan bahwa tidak ada Tuhan selain Allah."},
+{type:"mc",level:"SEDANG",chapter:"Bab 4 · Syahadat dan Rukun Islam",q:"Syahadat yang kedua menyatakan bahwa Nabi Muhammad adalah ...",o:["malaikat","raja","utusan Allah","sahabat"],a:2,why:"Syahadat kedua menyatakan Nabi Muhammad adalah utusan Allah."},
+{type:"mc",level:"MUDAH",chapter:"Bab 4 · Syahadat dan Rukun Islam",q:"Jumlah rukun Islam ada ...",o:["tiga","empat","lima","enam"],a:2,why:"Rukun Islam berjumlah lima."},
+{type:"mc",level:"MUDAH",chapter:"Bab 4 · Syahadat dan Rukun Islam",q:"Rukun Islam yang dilakukan lima kali sehari adalah ...",o:["zakat","salat","puasa","haji"],a:1,why:"Umat Islam wajib melaksanakan salat lima waktu setiap hari."},
+{type:"mc",level:"SEDANG",chapter:"Bab 4 · Syahadat dan Rukun Islam",q:"Mengeluarkan sebagian harta untuk orang yang berhak disebut ...",o:["puasa","haji","zakat","salat"],a:2,why:"Zakat adalah mengeluarkan sebagian harta sesuai ketentuan untuk yang berhak."},
+{type:"mc",level:"SEDANG",chapter:"Bab 4 · Syahadat dan Rukun Islam",q:"Ibadah menahan diri dari makan dan minum sejak terbit fajar hingga magrib disebut ...",o:["salat","puasa","zakat","haji"],a:1,why:"Puasa dilakukan dengan menahan diri dari hal yang membatalkan sejak fajar hingga magrib."},
+{type:"mc",level:"SULIT",chapter:"Bab 4 · Syahadat dan Rukun Islam",q:"Ibadah haji dilaksanakan di ...",o:["Madinah","Makkah","Jakarta","Kairo"],a:1,why:"Ibadah haji dilaksanakan di Tanah Suci, terutama di Makkah dan tempat-tempat manasik."},
+{type:"mc",level:"MUDAH",chapter:"Bab 5 · Nabi Nuh a.s.",q:"Nabi yang dipelajari pada Bab 5 adalah Nabi ...",o:["Ibrahim a.s.","Musa a.s.","Nuh a.s.","Isa a.s."],a:2,why:"Bab 5 membahas kisah Nabi Nuh a.s."},
+{type:"mc",level:"SEDANG",chapter:"Bab 5 · Nabi Nuh a.s.",q:"Nabi Nuh a.s. mengajak kaumnya untuk menyembah ...",o:["berhala","Allah","matahari","bulan"],a:1,why:"Nabi Nuh mengajak kaumnya menyembah Allah dan meninggalkan berhala."},
+{type:"mc",level:"SEDANG",chapter:"Bab 5 · Nabi Nuh a.s.",q:"Atas perintah Allah, Nabi Nuh membuat ...",o:["istana","kapal besar","jembatan","masjid besar"],a:1,why:"Nabi Nuh membuat kapal besar atas perintah Allah."},
+{type:"essay",level:"MUDAH",chapter:"Bab 1 · Huruf Hijaiyah",q:"Tuliskan tiga contoh huruf hijaiyah!",sample:"Contoh: ا، ب، ت (Alif, ba, ta)."},
+{type:"essay",level:"SEDANG",chapter:"Bab 1 · Huruf Hijaiyah",q:"Apa perbedaan bunyi fathah, kasrah, dan dammah?",sample:"Fathah berbunyi a, kasrah berbunyi i, dan dammah berbunyi u."},
+{type:"essay",level:"MUDAH",chapter:"Bab 2 · Rukun Iman",q:"Ada berapa jumlah rukun iman? Tuliskan satu contohnya!",sample:"Rukun iman ada enam. Contohnya iman kepada Allah."},
+{type:"essay",level:"SEDANG",chapter:"Bab 2 · Rukun Iman",q:"Sebutkan dua hal yang termasuk rukun iman!",sample:"Contoh: iman kepada Allah dan iman kepada malaikat."},
+{type:"essay",level:"MUDAH",chapter:"Bab 3 · Kalimat Thayyibah",q:"Tuliskan bacaan basmalah!",sample:"Bismillahirrahmanirrahim."},
+{type:"essay",level:"MUDAH",chapter:"Bab 3 · Kalimat Thayyibah",q:"Kapan kita mengucapkan hamdalah?",sample:"Ketika mendapat nikmat atau setelah selesai melakukan sesuatu, sebagai ungkapan syukur kepada Allah."},
+{type:"essay",level:"SEDANG",chapter:"Bab 4 · Syahadat dan Rukun Islam",q:"Apa yang dimaksud dengan dua kalimat syahadat?",sample:"Dua kalimat syahadat adalah dua kesaksian: tiada Tuhan selain Allah dan Nabi Muhammad adalah utusan Allah."},
+{type:"essay",level:"SEDANG",chapter:"Bab 4 · Syahadat dan Rukun Islam",q:"Sebutkan lima rukun Islam!",sample:"Syahadat, salat, zakat, puasa, dan haji."},
+{type:"essay",level:"MUDAH",chapter:"Bab 5 · Nabi Nuh a.s.",q:"Siapakah nabi yang membuat kapal besar atas perintah Allah?",sample:"Nabi Nuh a.s."},
+{type:"essay",level:"SEDANG",chapter:"Bab 5 · Nabi Nuh a.s.",q:"Apa yang dapat kita teladani dari kisah Nabi Nuh a.s.?",sample:"Kita dapat meneladani kesabaran, ketaatan kepada Allah, dan keteguhan Nabi Nuh dalam menyampaikan kebaikan."}
+];
+let answers=Array(questions.length).fill(null), idx=0, essayScores=Array(10).fill(null);
+const $=id=>document.getElementById(id);
+function speakFeedback(isCorrect){
+ if(!("speechSynthesis" in window)) return;
+ window.speechSynthesis.cancel();
+ const utterance = new SpeechSynthesisUtterance(isCorrect ? "Abim hebat!" : "Teliti lagi Abim!");
+ utterance.lang = "id-ID";
+ utterance.rate = 0.92;
+ utterance.pitch = 1.12;
+ const voices = window.speechSynthesis.getVoices();
+ const indoVoice = voices.find(v => v.lang && v.lang.toLowerCase().startsWith("id"));
+ if(indoVoice) utterance.voice = indoVoice;
+ window.speechSynthesis.speak(utterance);
+}
+function render(){
+ const q=questions[idx], mc=q.type==="mc";
+ $("counter").textContent=`Soal ${idx+1}/${questions.length}`;
+ $("bar").style.width=`${(idx+1)/questions.length*100}%`;
+ $("tag").textContent=`${q.level} · ${mc?"PILIHAN GANDA · 2 POIN":"ESAI · 4 POIN"}`;
+ $("question").textContent=`${idx+1}. ${q.q}`;
+ $("hint").textContent=mc?"Pilih satu jawaban yang paling tepat.":"Tuliskan jawaban singkat dan jelas.";
+ const area=$("answerArea");area.innerHTML="";
+ if(mc){
+  const letters=["A","B","C","D"];
+  q.o.forEach((v,i)=>{const b=document.createElement("button");b.className="opt"+(answers[idx]===i?" selected":"");b.innerHTML=`<span class="letter">${letters[i]}</span><span></span>`;b.querySelector("span:last-child").textContent=v;b.onclick=()=>{answers[idx]=i;speakFeedback(i===q.a);render()};area.appendChild(b)});
+ }else{
+  const ta=document.createElement("textarea");ta.placeholder="Tulis jawabanmu di sini...";ta.value=answers[idx]||"";ta.addEventListener("input",()=>answers[idx]=ta.value);area.appendChild(ta);
+ }
+ $("prev").disabled=idx===0;
+ $("next").textContent=idx===questions.length-1?"Lihat ringkasan →":"Selanjutnya →";
+ $("finish").classList.toggle("hidden",idx!==questions.length-1);
+ $("dots").innerHTML="";
+ questions.forEach((_,i)=>{const d=document.createElement("button");d.className="dot"+(i===idx?" current":"")+(answers[i]!==null&&String(answers[i]).trim()!==""?" done":"");d.textContent=i+1;d.title=`Ke soal ${i+1}`;d.onclick=()=>{idx=i;render()};$("dots").appendChild(d)});
+}
+$("prev").onclick=()=>{if(idx>0){idx--;render()}};
+$("next").onclick=()=>{if(idx<questions.length-1){idx++;render()}else showResult()};
+$("finish").onclick=showResult;
+function showResult(){
+ const unanswered=answers.filter(a=>a===null||String(a).trim()==="").length;
+ if(unanswered && !confirm(`Masih ada ${unanswered} soal yang belum dijawab. Tetap akhiri ujian?`))return;
+ let mcCorrect=0;questions.forEach((q,i)=>{if(q.type==="mc"&&answers[i]===q.a)mcCorrect++});
+ const mcPoints=mcCorrect*2;
+ $("quizPanel").classList.add("hidden");$("resultPanel").classList.remove("hidden");
+ $("score").textContent=`${mcPoints}/60`;
+ $("summary").textContent=`Jawaban pilihan ganda benar ${mcCorrect} dari 30 soal. Nilai esai belum termasuk.`;
+ const rev=$("review");rev.innerHTML="<h3>Periksa jawaban</h3>";
+ questions.forEach((q,i)=>{
+  const el=document.createElement("div");el.className="review-item";
+  if(q.type==="mc"){
+   const ok=answers[i]===q.a;
+   el.innerHTML=`<strong>${i+1}. ${q.q}</strong><p class="${ok?"correct":"wrong"}">${ok?"✓ Benar":"✗ Belum tepat"} · Jawaban: ${q.o[q.a]}</p><span class="small">${q.why}</span>`;
+  }else{
+   const essayIndex=i-30;
+   el.innerHTML=`<strong>${i+1}. ${q.q}</strong><p><b>Jawaban siswa:</b> ${escapeHtml(answers[i]||"Belum dijawab")}</p><p><b>Contoh jawaban:</b> ${q.sample}</p><div class="essay-mark"><label>Nilai (0–4):</label><input type="number" min="0" max="4" step="1" value="${essayScores[essayIndex]??""}" data-essay="${essayIndex}" placeholder="0–4"></div>`;
+  }
+  rev.appendChild(el);
+ });
+ const note=document.createElement("p");note.className="small";note.textContent="Guru/orang tua dapat mengisi nilai setiap esai (0–4). Setelah semua nilai esai diisi, nilai akhir akan diperbarui.";rev.appendChild(note);
+ rev.querySelectorAll("[data-essay]").forEach(inp=>inp.addEventListener("input",()=>{const n=Number(inp.value);essayScores[Number(inp.dataset.essay)]=inp.value===""?null:Math.max(0,Math.min(4,n));updateFinal()}));
+ const final=document.createElement("div");final.id="finalScore";final.className="review-item";rev.appendChild(final);updateFinal();
+}
+function updateFinal(){
+ const scored=essayScores.filter(v=>v!==null).length;
+ const total=essayScores.reduce((s,v)=>s+(v===null?0:v),0);
+ const correct=questions.slice(0,30).filter((q,i)=>answers[i]===q.a).length*2;
+ const box=$("finalScore");if(box)box.innerHTML=`<strong>Nilai sementara: ${correct+total}/100</strong><p class="small">Pilihan ganda ${correct}/60 · Esai ${total}/40 (${scored}/10 esai sudah dinilai)</p>`;
+}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+$("restart").onclick=()=>{answers=Array(questions.length).fill(null);essayScores=Array(10).fill(null);idx=0;$("resultPanel").classList.add("hidden");$("quizPanel").classList.remove("hidden");render();window.scrollTo({top:0,behavior:"smooth"})};
+render();
+</script>
+</body></html>
